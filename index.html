@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dealer Kendaraan Bekas</title>
+
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#333}
+nav{
+background:#0b1c2d;color:#fff;
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 25px;position:sticky;top:0}
+nav a{color:#fff;text-decoration:none;margin-left:15px}
+.logo{font-weight:bold;font-size:18px}
+
+.hero{
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url('https://images.unsplash.com/photo-1503376780353-7e6692767b70');
+background-size:cover;background-position:center;
+color:#fff;text-align:center;padding:90px 20px}
+.hero h1{margin-bottom:10px}
+
+.btn-main{
+background:#25d366;color:#fff;
+padding:12px 25px;border-radius:5px;
+text-decoration:none;font-weight:bold}
+
+section{max-width:1100px;margin:auto;padding:50px 20px}
+h2{text-align:center;margin-bottom:30px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px}
+
+.card{
+background:#fff;border-radius:8px;padding:15px;
+box-shadow:0 4px 12px rgba(0,0,0,.1);
+transition:.3s;position:relative}
+.card:hover{transform:translateY(-5px)}
+
+.card img{
+width:100%;border-radius:6px;cursor:pointer}
+
+.badge{
+position:absolute;top:10px;left:10px;
+padding:5px 10px;font-size:12px;
+border-radius:4px;color:#fff;background:#28a745}
+
+.price{
+font-size:18px;font-weight:bold;margin:8px 0}
+
+.btn{
+display:inline-block;margin-top:8px;
+background:#0b1c2d;color:#fff;
+padding:8px 14px;border-radius:4px;
+text-decoration:none}
+.btn:hover{background:#25d366}
+
+footer{
+background:#0b1c2d;color:#fff;
+text-align:center;padding:20px}
+
+.wa-float{
+position:fixed;right:20px;bottom:20px;
+background:#25d366;color:#fff;
+font-size:22px;padding:15px;
+border-radius:50%;text-decoration:none}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">DEALER ONLINE</div>
+<div>
+<a href="#unit">Unit</a>
+<a href="#kontak">Kontak</a>
+</div>
+</nav>
+
+<header class="hero">
+<h1>Jual Kendaraan Bekas Berkualitas</h1>
+<p>Motor • Mobil • Siap Pakai • Harga Jujur</p>
+<a href="#unit" class="btn-main">Lihat Unit</a>
+</header>
+
+<section id="unit">
+<h2>Unit Tersedia</h2>
+
+<div class="grid">
+
+<!-- PRODUK 1 -->
+<div class="card">
+<span class="badge">READY</span>
+<img src="img/honda-beat.jpg">
+<h3>Honda Beat 2021</h3>
+<div class="price">Rp5.900.000</div>
+<a href="https://wa.me/6282396875318?text=Saya%20ingin%20beli%20Honda%20Beat%202021" class="btn">
+Beli via WhatsApp
+</a>
+</div>
+
+<!-- PRODUK 2 -->
+<div class="card">
+<span class="badge">READY</span>
+<img src="img/avanza-2019.jpg">
+<h3>Toyota Avanza 2019</h3>
+<div class="price">Rp128.000.000</div>
+<a href="https://wa.me/6282396875318?text=Saya%20ingin%20beli%20Toyota%20Avanza%202019" class="btn">
+Beli via WhatsApp
+</a>
+</div>
+
+</div>
+</section>
+
+<section id="kontak">
+<h2>Kontak</h2>
+<p>WhatsApp: <b>0823-9687-5318</b></p>
+<p>Jam Operasional: Senin – Sabtu (09.00 – 17.00)</p>
+</section>
+
+<footer>
+© 2026 Dealer Kendaraan Online • Aman • Terpercaya
+</footer>
+
+<a href="https://wa.me/6282396875318" class="wa-float"></a>
+
+<script>
+/* Zoom Foto */
+document.querySelectorAll(".card img").forEach(img=>{
+img.onclick=()=>{
+let overlay=document.createElement("div");
+overlay.style="position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:9999";
+overlay.onclick=()=>document.body.removeChild(overlay);
+let image=document.createElement("img");
+image.src=img.src;
+image.style="max-width:90%;max-height:90%;border-radius:10px";
+overlay.appendChild(image);
+document.body.appendChild(overlay);
+};
+});
+</script>
+
+</body>
+</html>
