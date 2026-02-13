@@ -3,145 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dealer Kendaraan Bekas</title>
-
+<title>Marketplace Lelang Motor & Mobil Second</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#333}
-nav{
-background:#0b1c2d;color:#fff;
-display:flex;justify-content:space-between;align-items:center;
-padding:15px 25px;position:sticky;top:0}
-nav a{color:#fff;text-decoration:none;margin-left:15px}
-.logo{font-weight:bold;font-size:18px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#f5f7fa;color:#1f2937;line-height:1.6;font-size:16px;}
+a{text-decoration:none;color:inherit;}
+header{background:#0f172a;color:#fff;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;}
+header h1{font-size:22px;font-weight:700;font-family:'Poppins',sans-serif;}
+nav a{margin-left:0.8rem;color:#e5e7eb;font-weight:500;font-size:14px;}
+nav a:hover{color:#f59e0b;}
 
-.hero{
-background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
-url('https://images.unsplash.com/photo-1503376780353-7e6692767b70');
-background-size:cover;background-position:center;
-color:#fff;text-align:center;padding:90px 20px}
-.hero h1{margin-bottom:10px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:4rem 1.5rem;text-align:center;}
+.hero h2{font-size:20px;margin-bottom:0.6rem;font-weight:700;font-family:'Poppins',sans-serif;}
+.hero p{max-width:90%;margin:0 auto 0.4rem;opacity:.95;font-size:14px;}
+.hero .promo{font-weight:500; font-size:14px; margin-top:0.5rem;}
+.hero .cta{background:#f59e0b;border:none;padding:.7rem 1.8rem;font-weight:700;border-radius:6px;cursor:pointer;font-size:14px;}
+.hero .cta:hover{background:#d97706;}
+.countdown{margin-top:0.6rem;font-weight:500;font-size:13px;}
 
-.btn-main{
-background:#25d366;color:#fff;
-padding:12px 25px;border-radius:5px;
-text-decoration:none;font-weight:bold}
+section{padding:2rem 1.5rem;max-width:1000px;margin:auto;}
+.section-title{text-align:center;font-size:20px;color:#0f172a;margin-bottom:.5rem;font-family:'Poppins',sans-serif;}
+.section-desc{text-align:center;font-size:13px;color:#64748b;margin-bottom:1rem;}
 
-section{max-width:1100px;margin:auto;padding:50px 20px}
-h2{text-align:center;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.5rem;}
+.product-card{background:#fff;border-radius:10px;padding:1rem;box-shadow:0 4px 16px rgba(0,0,0,.05);position:relative;}
+.product-card .label{position:absolute;top:8px;right:8px;background:#dc2626;color:#fff;font-size:12px;padding:2px 6px;border-radius:4px;font-weight:600;z-index:10;}
+.product-card .title{font-weight:600;color:#1e3a8a;margin-bottom:0.2rem;font-family:'Poppins',sans-serif;font-size:14px;}
+.product-card .category{font-size:12px;color:#64748b;margin-bottom:0.3rem;}
+.product-card .desc{font-size:11px;color:#374151;margin-bottom:0.3rem;}
+.price-normal{text-decoration:line-through;color:#9ca3af;font-size:12px;}
+.price-discount{color:#dc2626;font-weight:700;margin:.3rem 0;font-size:14px;}
+.product-card button{width:100%;padding:.5rem;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;font-size:13px;}
+.product-card button:hover{background:#2563eb;}
 
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px}
+.activity{background:#fff;border-radius:10px;padding:1.5rem;box-shadow:0 4px 16px rgba(0,0,0,.05);}
+.activity ul{list-style:none;margin-top:0.5rem;}
+.activity li{padding:.4rem 0;border-bottom:1px solid #e5e7eb;font-size:13px;color:#dc2626;}
+.activity li .time{font-size:11px;color:#374151;margin-left:4px;}
+.disclaimer{margin-top:.5rem;font-size:11px;color:#6b7280;}
 
-.card{
-background:#fff;border-radius:8px;padding:15px;
-box-shadow:0 4px 12px rgba(0,0,0,.1);
-transition:.3s;position:relative}
-.card:hover{transform:translateY(-5px)}
+.testimonials{background:#fff;border-radius:10px;padding:1.8rem;box-shadow:0 4px 16px rgba(0,0,0,.05);text-align:center;margin-top:1.5rem;}
+.testimonial{display:none;font-style:italic;color:#374151;font-family:'Poppins',sans-serif;font-size:14px;}
+.testimonial.active{display:block;}
+.testimonial span{display:block;margin-top:.4rem;font-weight:600;color:#1e40af;font-family:'Poppins',sans-serif;font-size:12px;}
 
-.card img{
-width:100%;border-radius:6px;cursor:pointer}
-
-.badge{
-position:absolute;top:10px;left:10px;
-padding:5px 10px;font-size:12px;
-border-radius:4px;color:#fff;background:#28a745}
-
-.price{
-font-size:18px;font-weight:bold;margin:8px 0}
-
-.btn{
-display:inline-block;margin-top:8px;
-background:#0b1c2d;color:#fff;
-padding:8px 14px;border-radius:4px;
-text-decoration:none}
-.btn:hover{background:#25d366}
-
-footer{
-background:#0b1c2d;color:#fff;
-text-align:center;padding:20px}
-
-.wa-float{
-position:fixed;right:20px;bottom:20px;
-background:#25d366;color:#fff;
-font-size:22px;padding:15px;
-border-radius:50%;text-decoration:none}
+footer{background:#020617;color:#cbd5f5;text-align:center;padding:1.5rem 1rem;margin-top:2rem;font-size:13px;}
+footer a{color:#f59e0b;}
+.whatsapp{position:fixed;bottom:15px;right:15px;background:#25d366;color:#fff;padding:.7rem 1rem;border-radius:50px;font-weight:700;z-index:9999;}
+.order-popup{position:fixed;bottom:70px;right:15px;background:#1e3a8a;color:#fff;padding:.7rem 1rem;border-radius:6px;opacity:0;transform:translateX(120%);transition:.4s;z-index:9999;}
+.order-popup.show{opacity:1;transform:translateX(0);}
 </style>
 </head>
-
 <body>
 
+<header>
+<h1>Marketplace Lelang Motor & Mobil Second</h1>
 <nav>
-<div class="logo">DEALER ONLINE</div>
-<div>
-<a href="#unit">Unit</a>
-<a href="#kontak">Kontak</a>
-</div>
+<a href="#produk">Produk</a>
+<a href="#aktivitas">Aktivitas</a>
+<a href="#testimoni">Ulasan</a>
 </nav>
-
-<header class="hero">
-<h1>Jual Kendaraan Bekas Berkualitas</h1>
-<p>Motor ï Mobil ï Siap Pakai ï Harga Jujur</p>
-<a href="#unit" class="btn-main">Lihat Unit</a>
 </header>
 
-<section id="unit">
-<h2>Unit Tersedia</h2>
+<section class="hero">
+<h2>Lelang resmi motor & mobil second</h2>
+<p>Produk terjamin, pengiriman cepat ke seluruh Indonesia.</p>
+<p class="promo">Ambil promo free ongkir untuk seluruh wilayah Indonesia!</p>
+<button class="cta" onclick="window.open('https://wa.me/6282396875318','_blank')">Pesan Sekarang</button>
+<div class="countdown" id="countdown">Promo berakhir dalam: 00:00:00</div>
+</section>
 
-<div class="grid">
+<section id="produk">
+<h2 class="section-title">Daftar Motor & Mobil Second</h2>
+<p class="section-desc">Motor Yamaha, Honda, Suzuki, Vespa, Kawasaki, Harley & Mobil Toyota, Honda, Suzuki, Wuling, BMW</p>
+<div class="products" id="productList"></div>
+</section>
 
-<!-- PRODUK 1 -->
-<div class="card">
-<span class="badge">READY</span>
-<img src="img/honda-beat.jpg">
-<h3>Honda Beat 2021</h3>
-<div class="price">Rp5.900.000</div>
-<a href="https://wa.me/6282396875318?text=Saya%20ingin%20beli%20Honda%20Beat%202021" class="btn">
-Beli via WhatsApp
-</a>
-</div>
-
-<!-- PRODUK 2 -->
-<div class="card">
-<span class="badge">READY</span>
-<img src="img/avanza-2019.jpg">
-<h3>Toyota Avanza 2019</h3>
-<div class="price">Rp128.000.000</div>
-<a href="https://wa.me/6282396875318?text=Saya%20ingin%20beli%20Toyota%20Avanza%202019" class="btn">
-Beli via WhatsApp
-</a>
-</div>
-
+<section id="aktivitas">
+<div class="activity">
+<h2 class="section-title">Aktivitas Pemesanan</h2>
+<p class="section-desc">Update terbaru</p>
+<ul id="orderList"></ul>
+<p class="disclaimer">* Aktivitas pesanan konsumen</p>
 </div>
 </section>
 
-<section id="kontak">
-<h2>Kontak</h2>
-<p>WhatsApp: <b>0823-9687-5318</b></p>
-<p>Jam Operasional: Senin ñ Sabtu (09.00 ñ 17.00)</p>
+<section id="testimoni">
+<div class="testimonials">
+<h2 class="section-title">Ulasan Pengguna</h2>
+<div class="testimonial active">‚ÄúAlur pemesanan jelas, admin responsif.‚Äù<span>‚Äî Konsumen, 10:12 WIB</span></div>
+<div class="testimonial">‚ÄúMotor & mobil sampai tepat waktu, kualitas baik.‚Äù<span>‚Äî Konsumen, 12:45 WIB</span></div>
+</div>
 </section>
+
+<div class="order-popup" id="orderPopup"></div>
 
 <footer>
-© 2026 Dealer Kendaraan Online ï Aman ï Terpercaya
+<p>¬© 2010 Marketplace Lelang Resmi. Semua hak cipta dilindungi.</p>
+<p>Kontak resmi: <a href="https://wa.me/6282396875318" target="_blank">WhatsApp Admin</a></p>
 </footer>
 
-<a href="https://wa.me/6282396875318" class="wa-float"></a>
+<a href="https://wa.me/6282396875318" class="whatsapp" target="_blank">Chat WhatsApp</a>
 
 <script>
-/* Zoom Foto */
-document.querySelectorAll(".card img").forEach(img=>{
-img.onclick=()=>{
-let overlay=document.createElement("div");
-overlay.style="position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:9999";
-overlay.onclick=()=>document.body.removeChild(overlay);
-let image=document.createElement("img");
-image.src=img.src;
-image.style="max-width:90%;max-height:90%;border-radius:10px";
-overlay.appendChild(image);
-document.body.appendChild(overlay);
-};
+// Daftar motor + mobil second
+const products=[
+{name:"Yamaha NMAX",year:"2019",category:"Motor",price:24000000,desc:"Surat lengkap, faktur"},
+{name:"Honda PCX 160",year:"2021",category:"Motor",price:40000000,desc:"Surat lengkap, faktur"},
+{name:"Vespa GTS 300",year:"2019",category:"Motor",price:85000000,desc:"Surat lengkap, faktur"},
+{name:"Toyota Avanza G TSS",year:"2021",category:"Mobil",price:211000000,desc:"Surat lengkap, faktur"},
+{name:"Honda Brio RS/Satya",year:"2023‚Äì2024",category:"Mobil",price:210000000,desc:"Surat lengkap, faktur"},
+{name:"BMW 2 Series",year:"2020‚Äì2022",category:"Mobil",price:295000000,desc:"Surat lengkap, faktur"},
+{name:"Suzuki Ertiga GL",year:"2023",category:"Mobil",price:185000000,desc:"Surat lengkap, faktur"},
+{name:"Toyota Rush G",year:"2021",category:"Mobil",price:220000000,desc:"Surat lengkap, faktur"},
+{name:"Honda Vario 160",year:"2020",category:"Motor",price:22000000,desc:"Surat lengkap, faktur"},
+{name:"Honda Scoopy",year:"2019",category:"Motor",price:15000000,desc:"Surat lengkap, faktur"},
+{name:"Suzuki NEX II",year:"2020",category:"Motor",price:15000000,desc:"Surat lengkap, faktur"}
+];
+
+// Render produk dengan label diskon/sold out acak
+const productList=document.getElementById("productList");
+products.forEach(p=>{
+  let discount=Math.floor(Math.random()*30)+10;
+  let sold=Math.random()<0.3;
+  let discPrice=Math.floor(p.price*(1-discount/100));
+  let label='';
+  if(sold){label='Terjual';}else if(discount){label='-'+discount+'%';}
+  productList.innerHTML+=`
+  <div class="product-card">
+    ${label?`<div class="label">${label}</div>`:''}
+    <div class="title">${p.name}</div>
+    <div class="category">${p.category} - ${p.year}</div>
+    <div class="desc">${p.desc}</div>
+    ${sold?'':`<div class="price-normal">Rp ${p.price.toLocaleString()}</div><div class="price-discount">Rp ${discPrice.toLocaleString()}</div>`}
+    <button onclick="window.open('https://wa.me/6282396875318','_blank')">Ajukan Pemesanan</button>
+  </div>`;
 });
+
+// Aktivitas order ringkas
+const names=["Andi","Rina","Budi","Dewi","Sari","Fajar"];
+const cities=["Surabaya","Jakarta","Bandung","Bali","Yogyakarta"];
+const orderList=document.getElementById("orderList");
+const popup=document.getElementById("orderPopup");
+function addOrder(showPopup=true){
+  const n=names[Math.floor(Math.random()*names.length)];
+  const city=cities[Math.floor(Math.random()*cities.length)];
+  const p=products[Math.floor(Math.random()*products.length)];
+  const m=Math.floor(Math.random()*15)+1;
+  const li=document.createElement("li");
+  li.innerHTML = `${n}, ${city}, ${p.name} <span class="time">(${m} menit)</span>`;
+  orderList.prepend(li);
+  if(orderList.children.length>12) orderList.lastChild.remove();
+  if(showPopup){
+    popup.textContent=`üéâ ${n} memesan ${p.name} (${m} menit)`;
+    popup.classList.add("show");
+    setTimeout(()=>popup.classList.remove("show"),4000);
+  }
+}
+for(let i=0;i<6;i++) addOrder(false);
+setInterval(addOrder,20000);
+
+// Testimonial rotate
+let t=0;
+const testi=document.querySelectorAll(".testimonial");
+setInterval(()=>{
+  testi.forEach(x=>x.classList.remove("active"));
+  t=(t+1)%testi.length;
+  testi[t].classList.add("active");
+},6000);
+
+// Countdown
+const countdownElement=document.getElementById('countdown');
+const promoEnd=new Date(); promoEnd.setHours(promoEnd.getHours()+48);
+function updateCountdown(){
+  const now=new Date();
+  const diff=promoEnd-now;
+  if(diff<=0){countdownElement.textContent="Promo berakhir!";return;}
+  const h=Math.floor(diff/(1000*60*60));
+  const m=Math.floor((diff%(1000*60*60))/(1000*60));
+  const s=Math.floor((diff%(1000*60))/1000);
+  countdownElement.textContent=`Promo berakhir dalam: ${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
 </script>
 
 </body>
